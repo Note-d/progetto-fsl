@@ -1,46 +1,90 @@
+import { useEffect, useState } from 'react';
+import { Icon } from './Icon';
+
 interface NavbarProps {
   onNavigate: (id: string) => void;
-  activeStageName: string;
 }
 
 const NAV_ITEMS = [
-  { id: 'home', label: 'Panoramica' },
-  { id: 'stages', label: 'I 3 Stage' },
-  { id: 'skills', label: 'Competenze' },
-  { id: 'conclusions', label: 'Conclusioni' },
+  { id: 'esperienze', label: 'Esperienze' },
+  { id: 'galleria', label: 'Galleria' },
+  { id: 'competenze', label: 'Competenze' },
+  { id: 'conclusioni', label: 'Conclusioni' },
 ];
 
-export function Navbar({ onNavigate, activeStageName }: NavbarProps) {
-  return (
-    <header className="top-navbar">
-      <div className="top-navbar-inner">
-        <a
-          href="#home"
-          className="brand-mark"
-          onClick={(e) => {
-            e.preventDefault();
-            onNavigate('home');
-          }}
-        >
-          <span className="brand-dot" aria-hidden="true" />
-          <span>Haseeb Saif · FSL</span>
-        </a>
+export function Navbar({ onNavigate }: NavbarProps) {
+  const [menuOpen, setMenuOpen] = useState(false);
 
-        <nav className="nav-links" aria-label="Navigazione principale">
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  const handleSelect = (id: string) => {
+    setMenuOpen(false);
+    onNavigate(id);
+  };
+
+  return (
+    <>
+      <header className="site-header">
+        <div className="header-inner">
+          <a
+            href="#home"
+            className="brand-link"
+            onClick={(e) => {
+              e.preventDefault();
+              handleSelect('home');
+            }}
+          >
+            <span className="brand-mark" aria-hidden="true">
+              HS
+            </span>
+            <span>Haseeb Saif</span>
+          </a>
+
+          <nav className="desktop-nav" aria-label="Navigazione principale">
+            {NAV_ITEMS.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                className="nav-item"
+                onClick={() => handleSelect(item.id)}
+              >
+                {item.label}
+              </button>
+            ))}
+          </nav>
+
+          <button
+            type="button"
+            className="mobile-menu-btn"
+            aria-label={menuOpen ? 'Chiudi menu' : 'Apri menu'}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((prev) => !prev)}
+          >
+            <Icon name={menuOpen ? 'close' : 'menu'} size={20} />
+          </button>
+        </div>
+      </header>
+
+      {menuOpen && (
+        <nav className="mobile-drawer" aria-label="Navigazione mobile">
           {NAV_ITEMS.map((item) => (
             <button
               key={item.id}
               type="button"
-              className="nav-link-btn"
-              onClick={() => onNavigate(item.id)}
+              className="mobile-drawer-item"
+              onClick={() => handleSelect(item.id)}
             >
               {item.label}
             </button>
           ))}
         </nav>
-
-        <span className="nav-pill-tag">{activeStageName}</span>
-      </div>
-    </header>
+      )}
+    </>
   );
 }

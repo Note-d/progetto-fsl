@@ -1,3 +1,11 @@
+import diagramImg from '../assets/gallery/diagram.jpg';
+import hpActionImg from '../assets/gallery/hp_action.jpg';
+import lenovoOpenImg from '../assets/gallery/lenovo_open.jpg';
+import schematicImg from '../assets/gallery/schematic.jpg';
+import tv2OpenImg from '../assets/gallery/tv2_open.jpg';
+import tvOpenImg from '../assets/gallery/tv_open.jpg';
+import type { IconName } from '../components/Icon';
+
 export type StageId = 'reparalotodo' | 'sistematica' | 'overtime';
 
 export interface StagePhase {
@@ -14,12 +22,9 @@ export interface StageInfo {
   role: string;
   period: string;
   location: string;
-  countryFlag: string;
   badge?: string;
   sector: string;
-  accentColor: string;
-  accentSoft: string;
-  accentGlow: string;
+  icon: IconName;
   tagline: string;
   overview: string[];
   activities: string[];
@@ -32,10 +37,20 @@ export interface StageInfo {
   referenceUrl?: string;
 }
 
+export interface GalleryPhoto {
+  id: string;
+  src: string;
+  width: number;
+  height: number;
+  title: string;
+  caption: string;
+  alt: string;
+}
+
 export const STUDENT_PROFILE = {
   name: 'Haseeb Saif',
-  track: 'Indirizzo Informatica e Telecomunicazioni',
-  classes: '4BIA (2025/2026) → 5^BIA (2026/2027)',
+  track: 'Informatica e Telecomunicazioni',
+  classes: '4BIA → 5^BIA',
   title: 'Percorso FSL / PCTO 2026',
   subtitle:
     'Tre esperienze formative tra Spagna e Italia: dalla diagnostica hardware allo sviluppo Full-Stack fino all’e-commerce internazionale.',
@@ -49,16 +64,13 @@ export const STAGES: StageInfo[] = [
     role: 'Tecnico Riparazione Elettronica & Diagnosi Hardware',
     period: '8 gennaio 2026 – 7 febbraio 2026',
     location: 'Santiago de Compostela, Galizia, Spagna',
-    countryFlag: 'ES',
     badge: 'Prima Esperienza',
     sector: 'Riparazione Elettronica · Hardware Diagnostics',
-    accentColor: '#F05A22',
-    accentSoft: '#FFF1EB',
-    accentGlow: 'rgba(240, 90, 34, 0.20)',
+    icon: 'wrench',
     tagline:
-      'Un mese in laboratorio su dispositivi reali dei clienti: teardown, diagnostica su schede e prime configurazioni di sistemi.',
+      'Un mese in laboratorio su dispositivi reali dei clienti: teardown, diagnostica su schede e configurazione di sistemi.',
     overview: [
-      'Reparalotodo è un laboratorio di riparazione elettronica a Santiago de Compostela. Ho lavorato fianco a fianco con i tecnici su smartphone, tablet, laptop, televisori e console appartenenti a clienti reali.',
+      'Reparalotodo è un laboratorio di riparazione elettronica a Santiago de Compostela. Ho lavorato a contatto con i tecnici su smartphone, tablet, laptop, televisori e console appartenenti a clienti reali.',
       'Oltre agli interventi hardware al banco, ho supportato il negozio nella configurazione di PC completi, stampanti, telecamere di sorveglianza e sistemi di sicurezza.',
     ],
     activities: [
@@ -87,7 +99,7 @@ export const STAGES: StageInfo[] = [
     ],
     challengeTitle: 'Adattamento al lavoro reale',
     challengeText:
-      'Passare dal laboratorio scolastico alla responsabilità di dispositivi di clienti in un contesto linguistico nuovo mi ha insegnato precisione, metodo e collaborazione immediata con il team.',
+      'Passare dal laboratorio scolastico alla responsabilità su dispositivi di clienti in un contesto linguistico nuovo mi ha insegnato precisione, metodo e collaborazione immediata con il team.',
     referenceUrl: 'https://note-d.github.io/website/',
   },
   {
@@ -97,12 +109,9 @@ export const STAGES: StageInfo[] = [
     role: 'Junior Web & Full-Stack Developer Intern',
     period: '3 giugno 2026 – 18 giugno 2026',
     location: 'Terni, Italia',
-    countryFlag: 'IT',
-    badge: 'Sviluppo Software',
-    sector: 'Software Engineering · Full-Stack Web',
-    accentColor: '#2563EB',
-    accentSoft: '#EFF6FF',
-    accentGlow: 'rgba(37, 99, 235, 0.22)',
+    badge: 'Software Engineering',
+    sector: 'Full-Stack Web Development',
+    icon: 'code',
     tagline:
       'Percorso intensivo dai fondamenti HTML/CSS/JS fino a React con TypeScript, REST API, Google Maps e backend Java Spring Boot.',
     overview: [
@@ -162,9 +171,7 @@ export const STAGES: StageInfo[] = [
       'Confronto tecnico',
       'Problem Solving',
     ],
-    mentors: [
-      { label: 'Contatti aziendali', value: 'Raffaela, Matteo De Bonis, Iacopo Proietti' },
-    ],
+    mentors: [{ label: 'Team di riferimento', value: 'Raffaela, Matteo De Bonis, Iacopo Proietti' }],
     challengeTitle: 'Dal codice statico al Full-Stack',
     challengeText:
       'La sfida principale è stata padroneggiare il flusso logico dei dati: dal binding tra HTML/JS e JSON fino alla tipizzazione con TypeScript, evitando errori undefined e collegando React al server Spring Boot.',
@@ -176,12 +183,9 @@ export const STAGES: StageInfo[] = [
     role: 'Frontend & E-Commerce Technical Support',
     period: '13 luglio 2026 – 10 ottobre 2026',
     location: 'Siviglia, Spagna',
-    countryFlag: 'ES',
     badge: 'Erasmus+ Experience',
     sector: 'Antiquariato & Collezionismo · Digital Platforms',
-    accentColor: '#D97706',
-    accentSoft: '#FEF6E6',
-    accentGlow: 'rgba(217, 119, 6, 0.22)',
+    icon: 'globe',
     tagline:
       'Esperienza Erasmus+ a Siviglia nel team Frontend e supporto tecnico, tra gestione cataloghi, aste online e piattaforme web.',
     overview: [
@@ -209,6 +213,63 @@ export const STAGES: StageInfo[] = [
     challengeTitle: 'La barriera linguistica trasformata in risorsa',
     challengeText:
       'Lavorare in un ambiente in cui si parlava esclusivamente spagnolo è stata la sfida iniziale più grande. Con impegno quotidiano e il supporto del datore di lavoro ho imparato rapidamente la lingua, riuscendo a collaborare con sicurezza.',
+  },
+];
+
+export const GALLERY_PHOTOS: GalleryPhoto[] = [
+  {
+    id: 'tv-open',
+    src: tvOpenImg,
+    width: 600,
+    height: 800,
+    title: 'TV LG · Smontaggio completo',
+    caption: 'Apertura scocca posteriore e ispezione dei moduli interni su televisore LG.',
+    alt: 'Interno di un televisore LG aperto sul banco da lavoro durante la fase di smontaggio completo e diagnosi',
+  },
+  {
+    id: 'lenovo-open',
+    src: lenovoOpenImg,
+    width: 600,
+    height: 800,
+    title: 'Laptop Lenovo · Scheda madre e ventola',
+    caption: 'Analisi del sistema di raffreddamento, ventola e motherboard su portatile Lenovo.',
+    alt: 'Laptop Lenovo aperto con vista su scheda madre, dissipatore e ventola interna durante intervento tecnico',
+  },
+  {
+    id: 'hp-action',
+    src: hpActionImg,
+    width: 600,
+    height: 800,
+    title: 'Laptop HP · Rimozione scheda',
+    caption: 'Smontaggio progressivo e scollegamento dei connettori flat su notebook HP.',
+    alt: 'Laptop HP parzialmente smontato con rimozione della scheda interna e dei collegamenti hardware',
+  },
+  {
+    id: 'tv2-open',
+    src: tv2OpenImg,
+    width: 800,
+    height: 600,
+    title: 'Secondo TV · Schede interne',
+    caption: 'Confronto tra scheda di alimentazione (PSU), T-Con e main board su TV.',
+    alt: 'Vista frontale delle schede interne di un secondo televisore aperto sul banco di laboratorio',
+  },
+  {
+    id: 'schematic',
+    src: schematicImg,
+    width: 600,
+    height: 800,
+    title: 'Schema a mano · Sony KDL PSU',
+    caption: 'Appunti e tracciamento tensioni sullo schema della power supply board Sony KDL.',
+    alt: 'Schema elettrico disegnato a mano su foglio relativo alla power supply board di un televisore Sony KDL',
+  },
+  {
+    id: 'diagram',
+    src: diagramImg,
+    width: 800,
+    height: 600,
+    title: 'Diagramma · Stand, Main Board e PSU',
+    caption: 'Mappatura dei collegamenti tra supporto, scheda principale e alimentazione.',
+    alt: 'Diagramma tecnico annotato che illustra i collegamenti tra stand, main board e unità PSU del televisore',
   },
 ];
 
